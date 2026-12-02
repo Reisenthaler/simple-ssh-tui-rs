@@ -75,11 +75,8 @@ fn process_app_commands(app: &mut App, mut terminal: &mut Terminal<CrosstermBack
                 restore_terminal_to_normal_mode(&mut terminal)?;
                 process::exit(0);
             },
-            AppCommand::StartSsh => {
-                restore_terminal_to_normal_mode(&mut terminal)?;
-                
+            AppCommand::StartSsh => {                
                 start_ssh_process(app.selected_ssh_host.clone(), app.session_seed);
-                process::exit(0);
             },
         }
     }
